@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+
+# Build & cache
+.next/
+out/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment & local DB
+.env
+.env.local
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db

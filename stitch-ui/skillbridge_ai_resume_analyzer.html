@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge AI — Resume Analyzer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F3F6FA',
+        'deep-slate': '#0F172A',
+        'emerald-green': '#059669',
+        'warm-amber': '#D97706',
+        'ambient-mint': '#BEFFDC',
+        'ambient-sky': '#E0F2FE',
+        'surface': '#F3F6FA',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#FBFCFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EEF1F5',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'primary': '#006C4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BEFFDC',
+        'on-primary-container': '#002114',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'neutral-10': '#181C1F',
+        'neutral-30': '#43474B',
+        'neutral-40': '#5B5F62',
+        'neutral-60': '#8D9195',
+        'neutral-80': '#C3C7CB',
+        'neutral-90': '#E0E3E7',
+        'neutral-95': '#EEF1F5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.70);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+    }
+    .glass-well {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+    .ambient-mesh {
+      background-color: #F3F6FA;
+      background-image:
+        radial-gradient(at 14% 18%, rgba(190, 255, 220, 0.55) 0px, transparent 48%),
+        radial-gradient(at 86% 12%, rgba(224, 242, 254, 0.75) 0px, transparent 52%),
+        radial-gradient(at 78% 82%, rgba(190, 255, 220, 0.38) 0px, transparent 50%),
+        radial-gradient(at 22% 88%, rgba(224, 242, 254, 0.55) 0px, transparent 48%);
+    }
+  </style>
+</head>
+<body class="ambient-mesh text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row gap-gutter-lg p-gutter-md lg:p-gutter-lg max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <div class="flex lg:hidden items-center justify-between glass-card rounded-xl px-gutter-md py-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+        </div>
+        <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">SkillBridge AI</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-well text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Floating Left Sidebar -->
+    <aside id="sidebar-nav" aria-label="Primary navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-gutter-lg lg:self-start flex-col justify-between gap-gutter-xl glass-card rounded-xl p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">SkillBridge AI</span>
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Career Intelligence</span>
+          </div>
+        </div>
+
+        <!-- 4 Navigation Items -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#resume-analyzer" data-nav-item="resume-analyzer" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md text-emerald-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Resume Analyzer</span>
+          </a>
+
+          <a href="#learning-roadmap" data-nav-item="learning-roadmap" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container/80 hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Learning Roadmap</span>
+          </a>
+
+          <a href="#performance-predictor" data-nav-item="performance-predictor" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container/80 hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-lg">Performance Predictor</span>
+          </a>
+
+          <a href="#mock-interview" data-nav-item="mock-interview" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container/80 hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">record_voice_over</span>
+            <span data-design-text-token="label-lg">Mock Interview</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Profile Summary -->
+      <div class="glass-well rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg shrink-0" id="student-initials">
+          ML
+        </div>
+        <div class="min-w-0 flex flex-col">
+          <span class="font-body text-label-lg text-on-surface truncate" id="student-name" data-design-text-token="label-lg">Maya Lin</span>
+          <span class="font-body text-label-md text-on-surface-variant truncate" id="student-major" data-design-text-token="label-md">B.S. Computer Science</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col gap-gutter-lg">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md px-gutter-xs pt-gutter-xs">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Resume Analyzer
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Benchmark your resume against live engineering roles, ATS filters, and skill-gap priorities.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="load-sample-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-body text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Load Sample Student</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2x2 Bento Grid -->
+      <section aria-label="Resume analysis overview" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- Bento 1: PDF Resume Upload Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">PDF Resume Upload</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Upload a student resume in PDF format for instant skill extraction.</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0">
+              <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md">Parsed</span>
+            </span>
+          </header>
+
+          <!-- Dropzone -->
+          <label for="resume-file-input" id="dropzone-area" class="glass-well rounded-lg border border-dashed border-neutral-80 p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-surface-container/80">
+            <input id="resume-file-input" type="file" accept=".pdf" class="sr-only">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg text-emerald-green" aria-hidden="true">upload_file</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Drop your PDF resume here, or browse</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Supports single-column &amp; LaTeX PDFs up to 5 MB</span>
+            </div>
+          </label>
+
+          <!-- Active Parsed File Row -->
+          <footer class="glass-well rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-headline-md text-emerald-green shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <div class="min-w-0 flex flex-col">
+                <span id="parsed-filename" class="font-body text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Maya_Lin_Resume_2026.pdf</span>
+                <span id="parsed-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">412 KB · 14 skills detected</span>
+              </div>
+            </div>
+            <button id="reanalyze-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-body text-label-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-md">Re-scan</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Bento 2: Circular ATS Score Gauge (82/100) + Top Career Match Bars -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ATS Score &amp; Career Match</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Keyword density, formatting clarity, and role alignment.</p>
+            </div>
+            <span id="ats-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md shrink-0" data-design-text-token="label-md">
+              Strong Readiness
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+            <!-- Circular ATS Gauge (82/100) -->
+            <div class="sm:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-36 h-36 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120" role="img" aria-label="ATS Score 82 out of 100">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#E0E3E7" stroke-width="10"></circle>
+                  <circle id="ats-gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="56.55" style="transition: stroke-dashoffset 400ms ease-out;"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span id="ats-score-value" class="font-mono text-mono-lg text-on-surface tabular-nums leading-none" data-design-text-token="mono-lg">82</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">/ 100</span>
+                </div>
+              </div>
+              <span class="font-body text-label-md text-on-surface-variant mt-gutter-xs" data-design-text-token="label-md">ATS Score</span>
+            </div>
+
+            <!-- Top Career Match Bars -->
+            <div class="sm:col-span-7 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-lg text-on-surface" id="role-1-name" data-design-text-token="label-lg">Full-Stack AI Engineer</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" id="role-1-pct" data-design-text-token="mono-sm">91%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div id="role-1-bar" class="h-full rounded-full bg-emerald-green" style="width: 91%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-lg text-on-surface" id="role-2-name" data-design-text-token="label-lg">Frontend Systems Engineer</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" id="role-2-pct" data-design-text-token="mono-sm">86%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div id="role-2-bar" class="h-full rounded-full bg-emerald-green" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-lg text-on-surface" id="role-3-name" data-design-text-token="label-lg">ML Platform Intern</span>
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums" id="role-3-pct" data-design-text-token="mono-sm">74%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div id="role-3-bar" class="h-full rounded-full bg-warm-amber" style="width: 74%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 3: Multi-Axis Skill Radar Chart -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Multi-Axis Skill Radar</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Candidate competency profile vs. target role benchmark.</p>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-md text-on-surface" data-design-text-token="label-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-green"></span>
+                Student
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">
+                <span class="w-2.5 h-2.5 rounded-full border border-neutral-40 border-dashed"></span>
+                Target
+              </span>
+            </div>
+          </header>
+
+          <!-- SVG 6-Axis Radar Chart -->
+          <div class="flex items-center justify-center py-gutter-xs">
+            <svg viewBox="0 0 380 260" class="w-full max-w-[380px] h-auto" role="img" aria-label="6-axis skill radar chart">
+              <!-- Concentric Hexagon Grid (center: 190, 130, maxR: 84) -->
+              <polygon points="190,46 262.7,88 262.7,172 190,214 117.3,172 117.3,88" fill="none" stroke="#E0E3E7" stroke-width="1"></polygon>
+              <polygon points="190,67 244.6,98.5 244.6,161.5 190,193 135.4,161.5 135.4,98.5" fill="none" stroke="#E0E3E7" stroke-width="1"></polygon>
+              <polygon points="190,88 226.4,109 226.4,151 190,172 153.6,151 153.6,109" fill="none" stroke="#E0E3E7" stroke-width="1"></polygon>
+              <polygon points="190,109 208.2,119.5 208.2,140.5 190,151 171.8,140.5 171.8,119.5" fill="none" stroke="#E0E3E7" stroke-width="1"></polygon>
+
+              <!-- Axis Spokes -->
+              <line x1="190" y1="130" x2="190" y2="46" stroke="#E0E3E7" stroke-width="1"></line>
+              <line x1="190" y1="130" x2="262.7" y2="88" stroke="#E0E3E7" stroke-width="1"></line>
+              <line x1="190" y1="130" x2="262.7" y2="172" stroke="#E0E3E7" stroke-width="1"></line>
+              <line x1="190" y1="130" x2="190" y2="214" stroke="#E0E3E7" stroke-width="1"></line>
+              <line x1="190" y1="130" x2="117.3" y2="172" stroke="#E0E3E7" stroke-width="1"></line>
+              <line x1="190" y1="130" x2="117.3" y2="88" stroke="#E0E3E7" stroke-width="1"></line>
+
+              <!-- Target Role Benchmark Polygon (85%, 80%, 82%, 78%, 80%, 85%) -->
+              <polygon points="190,58.6 248.2,96.4 249.6,164.4 190,195.5 131.8,163.6 128.2,94.3" fill="rgba(15, 23, 42, 0.04)" stroke="#5B5F62" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+
+              <!-- Student Skill Polygon -->
+              <polygon id="radar-student-poly" points="190,54.4 251.8,94.3 242.4,160.2 190,203.9 144.9,156.0 131.8,96.4" fill="rgba(5, 150, 105, 0.22)" stroke="#059669" stroke-width="2"></polygon>
+
+              <!-- Student Data Dots -->
+              <g id="radar-student-dots" fill="#059669" stroke="#FFFFFF" stroke-width="1.5">
+                <circle cx="190" cy="54.4" r="3.5"></circle>
+                <circle cx="251.8" cy="94.3" r="3.5"></circle>
+                <circle cx="242.4" cy="160.2" r="3.5"></circle>
+                <circle cx="190" cy="203.9" r="3.5"></circle>
+                <circle cx="144.9" cy="156.0" r="3.5"></circle>
+                <circle cx="131.8" cy="96.4" r="3.5"></circle>
+              </g>
+
+              <!-- Axis Labels -->
+              <text x="190" y="30" text-anchor="middle" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="12" font-weight="600">Frontend Systems</text>
+              <text x="272" y="84" text-anchor="start" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="12" font-weight="600">AI &amp; LLMs</text>
+              <text x="272" y="182" text-anchor="start" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="12" font-weight="600">Backend APIs</text>
+              <text x="190" y="236" text-anchor="middle" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="12" font-weight="600">Data Structures</text>
+              <text x="108" y="182" text-anchor="end" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="12" font-weight="600">Cloud &amp; DevOps</text>
+              <text x="108" y="84" text-anchor="end" fill="#0F172A" font-family="Commissioner, sans-serif" font-size="12" font-weight="600">System Design</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Bento 4: Categorized Skill-Gap Badges -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Categorized Skill-Gap Badges</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Verified competencies and priority gaps for your top target role.</p>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- Verified Strengths -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Verified Strengths</span>
+                <span id="strengths-count" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">6 matched</span>
+              </div>
+              <div id="strengths-list" class="flex flex-wrap gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">TypeScript</span>
+                </span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">React 19</span>
+                </span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">Python</span>
+                </span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">REST APIs</span>
+                </span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">Tailwind CSS</span>
+                </span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">PostgreSQL</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Priority Skill Gaps -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Priority Skill Gaps</span>
+                <span id="gaps-count" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">4 to build</span>
+              </div>
+              <div id="gaps-list" class="flex flex-wrap gap-gutter-sm">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-warm-amber" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-md">System Design</span>
+                </span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-warm-amber" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-md">Docker &amp; Kubernetes</span>
+                </span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-warm-amber" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-md">Vector Databases</span>
+                </span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-label-lg text-warm-amber" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-md">GraphQL</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="glass-well rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Closing 2 priority gaps lifts match to <strong class="font-semibold text-on-surface tabular-nums">95%</strong>.</span>
+            <a href="#learning-roadmap" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:underline shrink-0">
+              <span data-design-text-token="label-lg">Open Roadmap</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var sidebar = document.getElementById('sidebar-nav');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+          }
+        });
+      }
+
+      var sampleStudents = [
+        {
+          initials: 'ML',
+          name: 'Maya Lin',
+          major: 'B.S. Computer Science',
+          filename: 'Maya_Lin_Resume_2026.pdf',
+          meta: '412 KB · 14 skills detected',
+          score: 82,
+          status: 'Strong Readiness',
+          roles: [
+            { name: 'Full-Stack AI Engineer', pct: 91, color: 'bg-emerald-green', text: 'text-emerald-green' },
+            { name: 'Frontend Systems Engineer', pct: 86, color: 'bg-emerald-green', text: 'text-emerald-green' },
+            { name: 'ML Platform Intern', pct: 74, color: 'bg-warm-amber', text: 'text-warm-amber' }
+          ],
+          poly: '190,54.4 251.8,94.3 242.4,160.2 190,203.9 144.9,156.0 131.8,96.4',
+          dots: [[190,54.4],[251.8,94.3],[242.4,160.2],[190,203.9],[144.9,156.0],[131.8,96.4]],
+          strengths: ['TypeScript', 'React 19', 'Python', 'REST APIs', 'Tailwind CSS', 'PostgreSQL'],
+          gaps: ['System Design', 'Docker & Kubernetes', 'Vector Databases', 'GraphQL']
+        },
+        {
+          initials: 'JP',
+          name: 'Jordan Patel',
+          major: 'M.S. Data Engineering',
+          filename: 'Jordan_Patel_CV_2026.pdf',
+          meta: '386 KB · 16 skills detected',
+          score: 88,
+          status: 'Interview Ready',
+          roles: [
+            { name: 'ML Platform Engineer', pct: 94, color: 'bg-emerald-green', text: 'text-emerald-green' },
+            { name: 'Data Systems Architect', pct: 89, color: 'bg-emerald-green', text: 'text-emerald-green' },
+            { name: 'Product Frontend Lead', pct: 71, color: 'bg-warm-amber', text: 'text-warm-amber' }
+          ],
+          poly: '190,68.0 258.0,91.0 253.0,166.0 190,207.0 129.0,165.0 124.0,92.0',
+          dots: [[190,68.0],[258.0,91.0],[253.0,166.0],[190,207.0],[129.0,165.0],[124.0,92.0]],
+          strengths: ['Python', 'PyTorch', 'Kubernetes', 'Apache Kafka', 'SQL', 'FastAPI'],
+          gaps: ['React 19', 'Edge Caching', 'WebSockets']
+        }
+      ];
+
+      var currentIdx = 0;
+      var loadBtn = document.getElementById('load-sample-btn');
+      if (loadBtn) {
+        loadBtn.addEventListener('click', function () {
+          currentIdx = (currentIdx + 1) % sampleStudents.length;
+          var s = sampleStudents[currentIdx];
+
+          document.getElementById('student-initials').textContent = s.initials;
+          document.getElementById('student-name').textContent = s.name;
+          document.getElementById('student-major').textContent = s.major;
+          document.getElementById('parsed-filename').textContent = s.filename;
+          document.getElementById('parsed-meta').textContent = s.meta;
+          document.getElementById('ats-score-value').textContent = String(s.score);
+          document.getElementById('ats-status-pill').textContent = s.status;
+
+          var arc = document.getElementById('ats-gauge-arc');
+          if (arc) {
+            var circumference = 314.16;
+            arc.setAttribute('stroke-dashoffset', (circumference * (1 - s.score / 100)).toFixed(2));
+          }
+
+          s.roles.forEach(function (role, idx) {
+            var num = idx + 1;
+            var nameEl = document.getElementById('role-' + num + '-name');
+            var pctEl = document.getElementById('role-' + num + '-pct');
+            var barEl = document.getElementById('role-' + num + '-bar');
+            if (nameEl) nameEl.textContent = role.name;
+            if (pctEl) {
+              pctEl.textContent = role.pct + '%';
+              pctEl.className = 'font-mono text-mono-sm tabular-nums ' + role.text;
+            }
+            if (barEl) {
+              barEl.style.width = role.pct + '%';
+              barEl.className = 'h-full rounded-full ' + role.color;
+            }
+          });
+
+          var poly = document.getElementById('radar-student-poly');
+          if (poly) poly.setAttribute('points', s.poly);
+          var dotsGroup = document.getElementById('radar-student-dots');
+          if (dotsGroup) {
+            dotsGroup.innerHTML = s.dots.map(function (pt) {
+              return '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="3.5" />';
+            }).join('');
+          }
+
+          document.getElementById('strengths-count').textContent = s.strengths.length + ' matched';
+          document.getElementById('strengths-list').innerHTML = s.strengths.map(function (skill) {
+            return '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-body text-label-md"><span class="material-symbols-outlined text-label-lg text-emerald-green" aria-hidden="true">check_circle</span><span data-design-text-token="label-md">' + skill + '</span></span>';
+          }).join('');
+
+          document.getElementById('gaps-count').textContent = s.gaps.length + ' to build';
+          document.getElementById('gaps-list').innerHTML = s.gaps.map(function (skill) {
+            return '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md"><span class="material-symbols-outlined text-label-lg text-warm-amber" aria-hidden="true">schedule</span><span data-design-text-token="label-md">' + skill + '</span></span>';
+          }).join('');
+        });
+      }
+
+      var fileInput = document.getElementById('resume-file-input');
+      if (fileInput) {
+        fileInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (file) {
+            document.getElementById('parsed-filename').textContent = file.name;
+            var kb = Math.max(1, Math.round(file.size / 1024));
+            document.getElementById('parsed-meta').textContent = kb + ' KB · Ready to analyze';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

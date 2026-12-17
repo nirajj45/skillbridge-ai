@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge AI — Learning Roadmap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F3F6FA',
+        'deep-slate': '#0F172A',
+        'emerald-green': '#059669',
+        'warm-amber': '#D97706',
+        'ambient-mint': '#BEFFDC',
+        'ambient-sky': '#E0F2FE',
+        'surface': '#F3F6FA',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#FBFCFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EEF1F5',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#E0E3E7',
+        'primary': '#006C4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BEFFDC',
+        'on-primary-container': '#002114',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'neutral-10': '#181C1F',
+        'neutral-30': '#43474B',
+        'neutral-40': '#5B5F62',
+        'neutral-60': '#8D9195',
+        'neutral-80': '#C3C7CB',
+        'neutral-90': '#E0E3E7',
+        'neutral-95': '#EEF1F5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.70);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
+    }
+    .glass-well {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+    .project-highlight {
+      background: rgba(190, 255, 220, 0.45);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+    }
+    .ambient-mesh {
+      background-color: #F3F6FA;
+      background-image:
+        radial-gradient(at 14% 18%, rgba(190, 255, 220, 0.55) 0px, transparent 48%),
+        radial-gradient(at 86% 12%, rgba(224, 242, 254, 0.75) 0px, transparent 52%),
+        radial-gradient(at 78% 82%, rgba(190, 255, 220, 0.38) 0px, transparent 50%),
+        radial-gradient(at 22% 88%, rgba(224, 242, 254, 0.55) 0px, transparent 48%);
+    }
+  </style>
+</head>
+<body class="ambient-mesh text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row gap-gutter-lg p-gutter-md lg:p-gutter-lg max-w-[1440px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <div class="flex lg:hidden items-center justify-between glass-card rounded-xl px-gutter-md py-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+        </div>
+        <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">SkillBridge AI</span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-10 h-10 rounded-full glass-well text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Floating Left Sidebar -->
+    <aside id="sidebar-nav" aria-label="Primary navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-gutter-lg lg:self-start flex-col justify-between gap-gutter-xl glass-card rounded-xl p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">SkillBridge AI</span>
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Career Intelligence</span>
+          </div>
+        </div>
+
+        <!-- 4 Navigation Items -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#resume-analyzer" data-nav-item="resume-analyzer" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container/80 hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Resume Analyzer</span>
+          </a>
+
+          <a href="#learning-roadmap" data-nav-item="learning-roadmap" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md text-emerald-green" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Learning Roadmap</span>
+          </a>
+
+          <a href="#performance-predictor" data-nav-item="performance-predictor" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container/80 hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-lg">Performance Predictor</span>
+          </a>
+
+          <a href="#mock-interview" data-nav-item="mock-interview" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container/80 hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">record_voice_over</span>
+            <span data-design-text-token="label-lg">Mock Interview</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Profile Summary -->
+      <div class="glass-well rounded-lg p-gutter-sm flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg shrink-0">
+          ML
+        </div>
+        <div class="min-w-0 flex flex-col">
+          <span class="font-body text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Maya Lin</span>
+          <span class="font-body text-label-md text-on-surface-variant truncate" data-design-text-token="label-md">B.S. Computer Science</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col gap-gutter-lg">
+
+      <!-- Top Header with Target Role & Overall Completion Progress Bar (35%) -->
+      <header class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Learning Roadmap
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              A 4-week execution plan tailored to close your priority skill gaps and lift interview readiness.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full glass-well self-start md:self-auto shrink-0">
+            <span class="material-symbols-outlined text-title-md text-emerald-green" aria-hidden="true">work_outline</span>
+            <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Target Role:</span>
+            <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Full-Stack AI Engineer</span>
+          </div>
+        </div>
+
+        <!-- Overall Completion Progress Bar -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Overall Roadmap Completion</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="roadmap-tasks-summary" class="font-body text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">4 of 12 tasks completed</span>
+              <span id="roadmap-pct" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">35%</span>
+            </div>
+          </div>
+          <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" id="roadmap-progressbar">
+            <div id="roadmap-progress-fill" class="h-full rounded-full bg-emerald-green transition-transform duration-surface-enter ease-surface-enter" style="width: 35%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 4-Column Grid of Frosted Glass Week Cards -->
+      <section aria-label="4-week learning roadmap" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+
+        <!-- Week 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Week 1</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">System Design</h2>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums shrink-0" data-week-badge="1" data-design-text-token="mono-sm">2/3</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" checked class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="1">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Read caching &amp; CDN edge patterns</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" checked class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="1">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sketch token-bucket rate limiter</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="1">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Compare SQL vs. NoSQL sharding</span>
+              </label>
+            </div>
+          </div>
+
+          <footer class="project-highlight rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-emerald-green" aria-hidden="true">rocket_launch</span>
+              <span class="font-body text-label-md text-on-primary-container" data-design-text-token="label-md">Hands-On Mini-Project</span>
+            </div>
+            <p class="font-body text-label-lg text-on-primary-container" data-design-text-token="label-lg">Scalable URL Shortener</p>
+            <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Redis cache + consistent hashing.</p>
+          </footer>
+        </article>
+
+        <!-- Week 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Week 2</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Docker &amp; K8s</h2>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums shrink-0" data-week-badge="2" data-design-text-token="mono-sm">2/3</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" checked class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="2">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Write multi-stage Dockerfile</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" checked class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="2">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Compose FastAPI + PostgreSQL</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="2">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Deploy pod autoscaling manifest</span>
+              </label>
+            </div>
+          </div>
+
+          <footer class="project-highlight rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-emerald-green" aria-hidden="true">rocket_launch</span>
+              <span class="font-body text-label-md text-on-primary-container" data-design-text-token="label-md">Hands-On Mini-Project</span>
+            </div>
+            <p class="font-body text-label-lg text-on-primary-container" data-design-text-token="label-lg">Containerized AI Worker</p>
+            <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Health checks + rolling updates.</p>
+          </footer>
+        </article>
+
+        <!-- Week 3 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">Week 3</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Vector Databases</h2>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0" data-week-badge="3" data-design-text-token="mono-sm">0/3</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="3">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Benchmark HNSW index latency</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="3">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Build hybrid semantic chunker</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="3">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Evaluate retrieval precision@5</span>
+              </label>
+            </div>
+          </div>
+
+          <footer class="project-highlight rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-emerald-green" aria-hidden="true">rocket_launch</span>
+              <span class="font-body text-label-md text-on-primary-container" data-design-text-token="label-md">Hands-On Mini-Project</span>
+            </div>
+            <p class="font-body text-label-lg text-on-primary-container" data-design-text-token="label-lg">Semantic Resume Search</p>
+            <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">pgvector embeddings + reranker.</p>
+          </footer>
+        </article>
+
+        <!-- Week 4 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">Week 4</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">GraphQL APIs</h2>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0" data-week-badge="4" data-design-text-token="mono-sm">0/3</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="4">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Define typed schema &amp; resolvers</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="4">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Batch N+1 queries with DataLoader</span>
+              </label>
+              <label class="glass-well rounded-md p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-surface-container/80 transition-colors duration-state-change">
+                <input type="checkbox" class="roadmap-task mt-0.5 rounded-sm border-outline text-primary focus:ring-primary" data-week="4">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Add query depth &amp; rate limits</span>
+              </label>
+            </div>
+          </div>
+
+          <footer class="project-highlight rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-emerald-green" aria-hidden="true">rocket_launch</span>
+              <span class="font-body text-label-md text-on-primary-container" data-design-text-token="label-md">Hands-On Mini-Project</span>
+            </div>
+            <p class="font-body text-label-lg text-on-primary-container" data-design-text-token="label-lg">Skill-Graph Gateway</p>
+            <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Federated courses &amp; job roles.</p>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var sidebar = document.getElementById('sidebar-nav');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+          }
+        });
+      }
+
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll('.roadmap-task'));
+      var pctEl = document.getElementById('roadmap-pct');
+      var fillEl = document.getElementById('roadmap-progress-fill');
+      var barEl = document.getElementById('roadmap-progressbar');
+      var summaryEl = document.getElementById('roadmap-tasks-summary');
+
+      function updateProgress(useInitial) {
+        var total = checkboxes.length;
+        var done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        var pct = useInitial ? 35 : Math.round((done / total) * 100);
+
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (fillEl) fillEl.style.width = pct + '%';
+        if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+        if (summaryEl) summaryEl.textContent = done + ' of ' + total + ' tasks completed';
+
+        [1, 2, 3, 4].forEach(function (wk) {
+          var weekCbs = checkboxes.filter(function (cb) { return cb.getAttribute('data-week') === String(wk); });
+          var weekDone = weekCbs.filter(function (cb) { return cb.checked; }).length;
+          var badge = document.querySelector('[data-week-badge="' + wk + '"]');
+          if (badge) {
+            badge.textContent = weekDone + '/' + weekCbs.length;
+            if (weekDone > 0) {
+              badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums shrink-0';
+            } else {
+              badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums shrink-0';
+            }
+          }
+        });
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          updateProgress(false);
+        });
+      });
+
+      updateProgress(true);
+    })();
+  </script>
+
+
+</body></html>
